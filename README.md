@@ -109,3 +109,5 @@ Connection limits verified during this build:
 - **AARO:** the public case index returned HTTP 403 in this environment. Original official links and authorized import remain available.
 
 Authorized report CSVs require `id,title,occurred_at` with timezone-aware occurrence time. Optional fields include location, coordinates, original classification, reported/published times and uncertainty. No source date is silently interpreted as an occurrence timestamp. GEIPAN A maps to Known source, D/D1/D2 to Unknown source, and B/C to Insufficient data while keeping their distinct original classifications. Imports remain session-local; export to preserve them. Source access restrictions are not bypassed.
+
+Date filters use interval overlap for archival case reference periods, so a month-only case remains visible when the selected window covers the middle of that month. Exact observations retain point-in-time filtering.
