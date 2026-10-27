@@ -7,7 +7,7 @@ class OfficialUAPTests(unittest.TestCase):
   self.assertEqual(period('2020')[2],'year')
   self.assertIsNone(period('Late 2025'));self.assertIsNone(period('March, April 2010'));self.assertIsNone(period('2/30/2020'))
  def test_snapshot(self):
-  data=json.loads(Path('dist/uap-sources.json').read_text())
+  data=json.loads(Path('public/uap-sources.json').read_text())
   for name,n in [('DoW PURSUE',478),('AARO',8)]:
    s=data['sources'][name];self.assertEqual(len(s['documents']),n)
    self.assertEqual(len({e['id'] for e in s['events']}),len(s['events']))

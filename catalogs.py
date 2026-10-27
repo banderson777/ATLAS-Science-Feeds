@@ -3,7 +3,7 @@ No credentials; TLS verification stays enabled. Each successful source is retain
 """
 import csv,datetime as dt,io,json,pathlib,urllib.request,urllib.parse
 from html.parser import HTMLParser
-ROOT=pathlib.Path(__file__).parent/'dist'
+ROOT=pathlib.Path(__file__).parent/'public'
 class Tables(HTMLParser):
  def __init__(self):super().__init__();self.rows=[];self.row=None;self.cell=None;self.link=None
  def handle_starttag(self,tag,attrs):

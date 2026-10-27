@@ -3,7 +3,7 @@ from pathlib import Path
 import environment_collect as c
 class EnvironmentTests(unittest.TestCase):
  def test_snapshot(self):
-  data=json.loads(Path('dist/environment.json').read_text())
+  data=json.loads(Path('public/environment.json').read_text())
   for name,s in data['sources'].items():
    self.assertTrue(s['events'],name)
    self.assertEqual(len({e['id'] for e in s['events']}),len(s['events']))

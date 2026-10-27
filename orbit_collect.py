@@ -25,7 +25,7 @@ def reference(h,trigger,url):
  return {'lat':lat,'lon':(lon+180)%360-180,'role':'spacecraft subpoint','spacecraft':'Fermi','timeRole':'at trigger','triggerMET':met,'method':'Reported GEO_LAT / GEO_LONG from TCAT primary FITS header; east longitude wrapped to -180..180','url':url,'coordinateUncertaintyKm':None,'altitudeKm':None,'notes':'Ground reference below detector in orbit. Not a gamma-ray source location or detector footprint. Altitude and uncertainty not supplied by these fields.'}
 
 def main():
- p=argparse.ArgumentParser();p.add_argument('--days',type=int,default=120);a=p.parse_args();path=ROOT/'dist/catalogs.json';data=json.loads(path.read_text());source=data['sources']['Fermi GCN'];cut=dt.datetime.now(dt.timezone.utc)-dt.timedelta(days=a.days);rows=[e for e in source['events'] if dt.datetime.fromisoformat(e['time'].replace('Z','+00:00'))>=cut];errors=[]
+ p=argparse.ArgumentParser();p.add_argument('--days',type=int,default=120);a=p.parse_args();path=ROOT/'public/catalogs.json';data=json.loads(path.read_text());source=data['sources']['Fermi GCN'];cut=dt.datetime.now(dt.timezone.utc)-dt.timedelta(days=a.days);rows=[e for e in source['events'] if dt.datetime.fromisoformat(e['time'].replace('Z','+00:00'))>=cut];errors=[]
  def one(e):
   if e.get('orbitReference'):return e['id'],e['orbitReference']
   try:

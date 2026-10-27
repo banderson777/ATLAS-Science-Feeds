@@ -1,6 +1,5 @@
 {
   "project_id": "appgprj_6ae09deec15c8191870d3940fb66c716",
-  "static": {
-    "directory": "dist"
-  }
+  "d1": "DB",
+  "r2": "BUCKET"
 }

@@ -1,0 +1,18 @@
+import assert from 'node:assert/strict';
+import {DatabaseSync} from 'node:sqlite';
+import fs from 'node:fs';
+import {handleObservatory,kpEvents,sourceStats} from './lib/observatory.mjs';
+assert.equal(sourceStats({fields:['date','lat','lat-dir','lon','lon-dir'],data:[['2026-10-27 00:00:00','1','S','2','W'],['2026-10-27 00:00:00','','S','','W']]},'cneos').located,1);
+const sqlite=new DatabaseSync(':memory:');sqlite.exec(fs.readFileSync('drizzle/0000_lowly_machine_man.sql','utf8'));
+const DB={prepare(sql){return {bind(...args){return {async first(){return sqlite.prepare(sql).get(...args)||null},async run(){return sqlite.prepare(sql).run(...args)},async all(){return {results:sqlite.prepare(sql).all(...args)}}}},async all(){return {results:sqlite.prepare(sql).all()}}}}};
+const objects=new Map(),BUCKET={async head(k){return objects.has(k)?{}:null},async put(k,v){objects.set(k,v)},async get(k){return objects.has(k)?{text:async()=>objects.get(k),body:objects.get(k),httpEtag:'"test"'}:null}};
+const env={DB,BUCKET},base='https://atlas.test/api/observatory/';
+const call=(action,body)=>handleObservatory(new Request(base+action,body===undefined?{}:{method:'POST',body:JSON.stringify(body)}),env);
+assert.equal(kpEvents([{time_tag:'2026-10-27 00:00:00',Kp:3}])[0].frame,'space');assert.equal(kpEvents([{time_tag:'bad',Kp:3}]).length,0);
+const sources=['USGS Earthquakes','NASA EONET','NASA DONKI FLR','NASA DONKI GST','NASA CNEOS fireballs','NOAA SWPC Kp'];
+await call('registry',sources.map(id=>({id,file:id.includes('Kp')?'live-kp.json':'snapshot.json',category:'test',refreshMode:'scheduled',scope:'test',lastSuccess:'2026-01-01T00:00:00Z',count:1,state:'available'})));
+const original={feeds:{'NASA CNEOS fireballs':{data:{preserved:true}}}};
+assert.equal((await call('seed?file=snapshot.json',original)).status,200);assert.equal((await (await call('seed?file=snapshot.json',{feeds:{}})).json()).state,'already_initialized');
+const realFetch=globalThis.fetch;globalThis.fetch=async url=>{const u=String(url);if(u.includes('fireball.api'))return new Response('',{status:503});if(u.includes('earthquake.usgs'))return Response.json({features:[{properties:{time:Date.now()},geometry:{coordinates:[2,1,3]}}]});if(u.includes('eonet'))return Response.json({events:[]});if(u.includes('/DONKI/'))return Response.json([]);return Response.json([{time_tag:'2026-10-27 00:00:00',Kp:3}])};
+try{const response=await call('refresh',{}),result=await response.json();assert.equal(response.status,200);assert.equal(result.state,'partial');const snapshot=JSON.parse(objects.get('snapshots/snapshot.json'));assert.deepEqual(snapshot.feeds['NASA CNEOS fireballs'],original.feeds['NASA CNEOS fireballs']);const health=await (await call('health')).json();const failed=health.sources.find(s=>s.id==='NASA CNEOS fireballs');assert.equal(failed.last_success,'2026-01-01T00:00:00Z');assert.equal(failed.state,'error_retaining_previous');assert.equal(health.runs[0].state,'partial');assert.equal(JSON.parse(objects.get('snapshots/live-kp.json')).events[0].value,3);assert.ok([...objects.keys()].some(k=>k.startsWith('history/')));await DB.prepare('INSERT INTO ingestion_control VALUES(?,?)').bind('refresh',Date.now()+60000).run();assert.equal((await call('refresh',{})).status,409);assert.equal((await handleObservatory(new Request(base+'refresh',{method:'POST',headers:{Origin:'https://other.test'}}),env)).status,403);assert.equal((await call('snapshot?file=private.txt')).status,400)}finally{globalThis.fetch=realFetch;sqlite.close()}
+console.log('PASS persistent snapshot idempotency/readback, real SQL migrations, partial-failure retention, source health, run history, collection lease, cross-origin rejection, global Kp semantics');

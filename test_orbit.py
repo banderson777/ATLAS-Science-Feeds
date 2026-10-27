@@ -8,6 +8,6 @@ class OrbitTests(unittest.TestCase):
   with self.assertRaises(ValueError):reference({'GEO_LAT':'11','GEO_LONG':'2','TRIGTIME':'10'},'20','x')
   with self.assertRaises(ValueError):header(b'not fits')
  def test_snapshot(self):
-  d=json.loads(Path('dist/catalogs.json').read_text());rows=d['sources']['Fermi GCN']['events'];located=[e for e in rows if e.get('orbitReference')];self.assertGreater(len(located),200)
+  d=json.loads(Path('public/catalogs.json').read_text());rows=d['sources']['Fermi GCN']['events'];located=[e for e in rows if e.get('orbitReference')];self.assertGreater(len(located),200)
   for e in located:self.assertNotEqual(e['frame'],'earth');self.assertNotIn('lat',e);self.assertTrue(-180<=e['orbitReference']['lon']<=180)
 if __name__=='__main__':unittest.main()

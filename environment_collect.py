@@ -118,7 +118,7 @@ def model_events(data):
  return out
 
 def main():
- p=argparse.ArgumentParser();p.add_argument('--aqs-year',type=int,default=dt.datetime.now().year);p.add_argument('--days',type=int,default=30);p.add_argument('--aqs-file');p.add_argument('--buoy-stations',default=','.join(BUOYS));p.add_argument('--gnss-stations',default=','.join(GNSS));a=p.parse_args();path=ROOT/'dist'/'environment.json';old=json.loads(path.read_text()) if path.exists() else {'sources':{}};now=dt.datetime.now(dt.timezone.utc).isoformat();stationsRoot=ET.fromstring(fetch('https://www.ndbc.noaa.gov/activestations.xml',5*1024*1024));stations={s.attrib['id']:s.attrib for s in stationsRoot.findall('station')};(ROOT/'dist'/'buoy-stations.json').write_text(json.dumps({'retrievedAt':now,'stations':list(stations.values())}))
+ p=argparse.ArgumentParser();p.add_argument('--aqs-year',type=int,default=dt.datetime.now().year);p.add_argument('--days',type=int,default=30);p.add_argument('--aqs-file');p.add_argument('--buoy-stations',default=','.join(BUOYS));p.add_argument('--gnss-stations',default=','.join(GNSS));a=p.parse_args();path=ROOT/'public'/'environment.json';old=json.loads(path.read_text()) if path.exists() else {'sources':{}};now=dt.datetime.now(dt.timezone.utc).isoformat();stationsRoot=ET.fromstring(fetch('https://www.ndbc.noaa.gov/activestations.xml',5*1024*1024));stations={s.attrib['id']:s.attrib for s in stationsRoot.findall('station')};(ROOT/'public'/'buoy-stations.json').write_text(json.dumps({'retrievedAt':now,'stations':list(stations.values())}))
  def water():
   out=[];errors={}
   def one(id):

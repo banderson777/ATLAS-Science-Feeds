@@ -11,7 +11,7 @@ urls={
 'NASA CNEOS fireballs':f'https://ssd-api.jpl.nasa.gov/fireball.api?date-min={start}&date-max={end}',
 'NASA DONKI FLR':f'https://ccmc.gsfc.nasa.gov/DONKI/WS/get/FLR?startDate={start}&endDate={end}',
 'NASA DONKI GST':f'https://ccmc.gsfc.nasa.gov/DONKI/WS/get/GST?startDate={start}&endDate={end}'}
-path=pathlib.Path(__file__).parent/'dist'/'snapshot.json'
+path=pathlib.Path(__file__).parent/'public'/'snapshot.json'
 old=json.loads(path.read_text()) if path.exists() else {'feeds':{}}
 def get(item):
  name,url=item

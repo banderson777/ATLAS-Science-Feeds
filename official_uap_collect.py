@@ -45,7 +45,7 @@ def event(doc,dates,cities):
  return e
 
 def build():
- path=ROOT/'dist/uap-sources.json';data=json.loads(path.read_text());cities={}
+ path=ROOT/'public/uap-sources.json';data=json.loads(path.read_text());cities={}
  for e in data['sources']['NARA Blue Book']['events']:
   if e.get('geonamesId') and e.get('locationLabel'):cities.setdefault(e['locationLabel'].casefold(),e)
  captured=json.loads((ROOT/'pursue-index.json').read_text())['retrievedAt'];docs=[];seen=set()

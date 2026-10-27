@@ -1,3 +1,7 @@
+# Persistent backend upgrade
+
+ATLAS now runs as a private Worker with D1 source-health/run history and R2 snapshots. The dashboard source lives in `public/`; `dist/` is generated. See `INGESTION.md` for current build, storage, refresh, and service-access operations. Earlier static-preview commands below describe the historical build and are superseded by that guide.
+
 # ATLAS Event Observatory
 
 A buildless, private-deployable science event explorer. Serve `dist/` with any static HTTP server (for example `python3 -m http.server 8080 --directory dist`). External Leaflet, OpenStreetMap basemap and font services require network access. No generated or demonstration observations are included.

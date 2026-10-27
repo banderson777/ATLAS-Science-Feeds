@@ -74,7 +74,7 @@ def normalize_case(r,index):
  return e
 
 def main():
- p=argparse.ArgumentParser();p.add_argument('--cases-file');p.add_argument('--cities-file');a=p.parse_args();path=ROOT/'dist'/'uap-sources.json';old=json.loads(path.read_text()) if path.exists() else {'sources':{},'documents':[]};now=dt.datetime.now(dt.timezone.utc).isoformat()
+ p=argparse.ArgumentParser();p.add_argument('--cases-file');p.add_argument('--cities-file');a=p.parse_args();path=ROOT/'public'/'uap-sources.json';old=json.loads(path.read_text()) if path.exists() else {'sources':{},'documents':[]};now=dt.datetime.now(dt.timezone.utc).isoformat()
  try:
   raw=pathlib.Path(a.cases_file).read_bytes() if a.cases_file else fetch(NARA)
   rows,defects=metadata_objects(raw.decode('utf-8-sig'));cities=cities_index(pathlib.Path(a.cities_file).read_bytes() if a.cities_file else fetch(CITIES,10*1024*1024))
