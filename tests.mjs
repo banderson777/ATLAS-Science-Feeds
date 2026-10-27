@@ -50,6 +50,13 @@ assert.equal(importUAP('id,title,occurred_at\nx,Reviewed case,2023-10-01T00:00:0
 console.log('PURSUE official-domain validation, document/event separation, incident/release date separation, and report importer passed.');
 const {mapReference,orbitalReference}=await import('./dist/map-reference.mjs');
 const spaceEvent={id:'space-test',source:'Fermi GCN',type:'Gamma / radiation',frame:'sky',time:'2026-10-01T00:00:00Z',raDegrees:120,decDegrees:5,orbitReference:{lat:11,lon:-76,role:'spacecraft subpoint',spacecraft:'Fermi'}};
-assert.equal(mapReference(spaceEvent).kind,'orbit');assert.equal(mapReference(spaceEvent,false),null);assert.equal(spaceEvent.lat,undefined);assert.equal(spaceEvent.frame,'sky');assert.equal(orbitalReference({...spaceEvent,orbitReference:{lat:91,lon:0,role:'spacecraft subpoint'}}),null);assert.equal(mapReference({...spaceEvent,orbitReference:undefined}),null);
+assert.equal(mapReference(spaceEvent,true).kind,'orbit');assert.equal(mapReference(spaceEvent,false),null);assert.equal(spaceEvent.lat,undefined);assert.equal(spaceEvent.frame,'sky');assert.equal(orbitalReference({...spaceEvent,orbitReference:{lat:91,lon:0,role:'spacecraft subpoint'}}),null);assert.equal(mapReference({...spaceEvent,orbitReference:undefined}),null);
 assert.equal(correlate([spaceEvent,{...spaceEvent,id:'space2',source:'Other'}],20000,24).length,0);
 console.log('Orbital display references preserve native sky frames and stay excluded from Earth correlations.');
+const {skyPosition,skyRing,skyRingPath,skyErrorRadius}=await import('./dist/sky.mjs');
+assert.deepEqual(skyPosition(spaceEvent),{ra:120,dec:5});assert.equal(skyPosition({...spaceEvent,frame:'space'}),null);assert.equal(skyPosition({...spaceEvent,raDegrees:361}),null);assert.equal(mapReference(spaceEvent),null);
+const localized={...spaceEvent,raDegrees:359,noticeType:'GBM Final Position',localizationErrorReported:'4'};
+assert.equal(skyErrorRadius(localized),4);assert.equal(skyErrorRadius({...localized,noticeType:'LAT Position'}),null);
+assert.ok((skyRingPath(localized).match(/M/g)||[]).length>1);
+for(const [ra,dec] of skyRing(359,5,4)){const rad=Math.PI/180,cos=Math.sin(5*rad)*Math.sin(dec*rad)+Math.cos(5*rad)*Math.cos(dec*rad)*Math.cos((ra-359)*rad);assert.ok(Math.abs(Math.acos(Math.min(1,Math.max(-1,cos)))/rad-4)<1e-8)}
+console.log('Celestial source validation, spherical error boundaries, seam handling, units, and source-first display passed.');

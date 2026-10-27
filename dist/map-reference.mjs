@@ -1,3 +1,3 @@
 // Display coordinates never replace an event's native coordinate frame or source location.
 export function orbitalReference(e){const p=e.orbitReference;if(!p||!Number.isFinite(p.lat)||Math.abs(p.lat)>90||!Number.isFinite(p.lon)||Math.abs(p.lon)>180||p.role!=='spacecraft subpoint')return null;return {lat:p.lat,lon:p.lon,kind:'orbit',label:`${p.spacecraft||'Spacecraft'} subpoint at trigger · detector position, not event source`}}
-export function mapReference(e,includeOrbit=true){if(e.frame==='earth'&&Number.isFinite(e.lat)&&Number.isFinite(e.lon))return {lat:e.lat,lon:e.lon,kind:'earth',label:'Earth-referenced record'};return includeOrbit?orbitalReference(e):null}
+export function mapReference(e,includeOrbit=false){if(e.frame==='earth'&&Number.isFinite(e.lat)&&Number.isFinite(e.lon))return {lat:e.lat,lon:e.lon,kind:'earth',label:'Earth-referenced record'};return includeOrbit?orbitalReference(e):null}
