@@ -1,0 +1,37 @@
+export const missionDirectory={
+ 'PACE':{mode:'Imagery + discovery + imported measurements',note:'PACE imagery and collection discovery are available. Air-pollution and ocean/water records appear after numerical measurements are downloaded and imported under Data connections → PACE. Imagery tiles and file-search results are not event records.'},
+ 'Fermi':{mode:'Historical trigger snapshots + TGF import',note:'Gamma-ray trigger records are loaded from GCN snapshots. Sky directions and unlocalized space detections appear in the ledger, not as Earth map points. The direct TGF archive remains unavailable; offline CSV import is supported.'},
+ 'CALET':{mode:'Historical trigger snapshots',note:'CGBM trigger notices appear in the ledger. They do not provide an Earth source position. A trigger is not necessarily a confirmed burst.'},
+ 'Terra':{mode:'Imagery + FIRMS / AppEEARS import',note:'Terra imagery is available. Direct thermal measurements require FIRMS access/CSV import or an AppEEARS export. EONET reports cannot be attributed to Terra unless their originating instrument is specified.'},
+ 'Aqua':{mode:'Imagery + FIRMS / AppEEARS import',note:'Aqua imagery is available. Direct measurements require FIRMS or AppEEARS access/import.'},
+ 'Suomi NPP':{mode:'FIRMS key / CSV required',note:'Use Data connections → FIRMS with a Suomi-NPP VIIRS product, or import its CSV.'},
+ 'NOAA-20':{mode:'FIRMS key / CSV required',note:'Use Data connections → FIRMS with VIIRS_NOAA20_NRT, or import its CSV.'},
+ 'NOAA-21':{mode:'FIRMS key / CSV required',note:'Use Data connections → FIRMS with VIIRS_NOAA21_NRT, or import its CSV.'},
+ 'ECOSTRESS':{mode:'AppEEARS extraction / import',note:'Build an AppEEARS request under Data connections. Earthdata login and measurement import are required; no ECOSTRESS event feed is running.'},
+ 'DONKI (multi-mission)':{mode:'Space-weather feed / snapshot',note:'DONKI aggregates space-weather analyses. The current connector does not retain originating instrument identifiers, so these events are not assigned to a specific spacecraft.'},
+ 'EONET (aggregated reports)':{mode:'Natural-hazard feed',note:'EONET is an aggregated hazard reporting program, not a satellite mission. These records do not identify a specific observing mission in the normalized feed.'},
+ 'USGS seismic networks':{mode:'Earthquake feed',note:'USGS provides cataloged seismic events. These are network observations, not satellite mission measurements.'},
+ 'CNEOS fireball program':{mode:'Fireball feed / snapshot',note:'Public fireball records have incomplete location and reporting coverage. Individual detecting sensors are not identified here.'},
+ 'UAP reporting programs':{mode:'No connected report database',note:'NUFORC, MUFON, GEIPAN and released government records are listed as prospective sources. No UAP report archive is ingested. Access, reuse and source-specific adapters remain pending. Normalized JSON import is available.'},
+ 'Unspecified mission / program':{mode:'Record metadata required',note:'These records do not carry sufficient mission attribution. Source and event type remain available; no spacecraft identity is guessed.'}
+};
+export function missionOf(e){let mission=typeof e.mission==='string'&&e.mission.trim()?e.mission.trim():null;let instrument=typeof e.instrument==='string'&&e.instrument.trim()?e.instrument.trim():null;let product=typeof e.product==='string'&&e.product.trim()?e.product.trim():null;const s=e.source||'',p=typeof e.product==='string'?e.product:'';
+ if(!mission){if(e.type==='UAP report')mission='UAP reporting programs';else if(s==='NASA PACE')mission='PACE';else if(s.startsWith('Fermi'))mission='Fermi';else if(s==='CALET GCN')mission='CALET';else if(s==='NASA DONKI')mission='DONKI (multi-mission)';else if(s==='NASA EONET')mission='EONET (aggregated reports)';else if(s==='USGS')mission='USGS seismic networks';else if(s==='NASA CNEOS')mission='CNEOS fireball program';else if(s==='NASA FIRMS'){if(p.includes('SNPP'))mission='Suomi NPP';else if(p.includes('NOAA20'))mission='NOAA-20';else if(p.includes('NOAA21'))mission='NOAA-21';else if(['Terra','Aqua'].includes(e.satellite))mission=e.satellite;}else if(s.startsWith('NASA AppEEARS / ')){const code=s.slice('NASA AppEEARS / '.length);product=product||code;if(code.startsWith('ECO'))mission='ECOSTRESS';else if(code.startsWith('MOD'))mission='Terra';else if(code.startsWith('MYD'))mission='Aqua';}}
+ if(!instrument){if(mission==='CALET')instrument='CGBM';else if(mission==='Fermi')instrument=/LAT/.test(e.noticeType||'')?'LAT':s.includes('TGF')||e.noticeType?'GBM':'Not specified in record';else if(['Suomi NPP','NOAA-20','NOAA-21'].includes(mission))instrument='VIIRS';else if(['Terra','Aqua'].includes(mission))instrument='MODIS';else if(mission==='ECOSTRESS')instrument='ECOSTRESS';}
+ return {mission:mission||'Unspecified mission / program',instrument:instrument||'Not specified in record',product:product||e.metric||e.noticeType||(s.includes('TGF')?'TGF catalog':s.endsWith('GCN')?'Trigger notices':'Not specified in record')};}
+export function missionMatches(e,{mission='',instrument='',product=''}={}){const m=missionOf(e);return (!mission||m.mission===mission)&&(!instrument||m.instrument===instrument)&&(!product||m.product===product)}
+export const categoryCoverage={
+ 'Seismic':{state:'Automatic feed',note:'USGS earthquake observations load automatically.'},
+ 'Natural hazards':{state:'Automatic feed',note:'Curated EONET hazard reports load automatically; these are not raw instrument anomalies.'},
+ 'Space weather':{state:'Feed / dated snapshot',note:'DONKI flares and storms load automatically with a dated fallback.'},
+ 'Fire / thermal':{state:'EONET + optional imports',note:'Current automatic fire records are EONET reports. Direct FIRMS, Terra/Aqua and ECOSTRESS measurements require a key or import.'},
+ 'Gamma / radiation':{state:'Historical trigger snapshots',note:'Fermi and CALET triggers are loaded. Most have no Earth source coordinates. Use the ledger or expand dates to inspect historical records.'},
+ 'Air pollution':{state:'Numerical import required',note:'No AirNow, AQS, OpenAQ or TEMPO numerical feed is connected. PACE aerosol measurements can be downloaded/imported. Imagery alone does not populate this category.'},
+ 'Ocean / water':{state:'Numerical import required',note:'PACE imagery and file discovery are available, but numerical PACE observations must be downloaded/imported. PO.DAAC, Argo and DART adapters remain pending.'},
+ 'UAP report':{state:'No report database connected',note:'UAP sources are directory entries only. Access/reuse checks and report adapters are pending; no sightings are automatically loaded.'},
+ 'Magnetic / plasma':{state:'Adapter pending',note:'CDAWeb, SSCWeb and Swarm measurements are not ingested. Normalized JSON import is available.'},
+ 'Ground deformation':{state:'Adapter pending',note:'OPERA/EGMS displacement ingestion and anomaly extraction are not connected.'},
+ 'Industrial':{state:'Adapter pending',note:'Facility emissions and operating records are not ingested; no facility attribution is inferred.'},
+ 'Aircraft / launches':{state:'Fireballs only + imports',note:'CNEOS fireballs load automatically. Flight tracks, rocket launches and reentry adapters remain pending.'},
+ 'Other':{state:'Import supported',note:'Additional normalized observations can be imported. Directory listings do not imply active ingestion.'}
+};

@@ -80,3 +80,11 @@ Extracted measurements default to `quality_pass=false`. A documented quality var
 PACE imports remain session-local; export records to preserve observations and derived candidates. Public imagery and metadata discovery work without a password; local authenticated downloads use interactive login with credential persistence disabled. There is no unattended PACE ingestion job.
 
 Checks: JavaScript quality/baseline/provenance tests; Python request validation and mapped NetCDF extraction tests; browser checks for real GIBS tiles, public CMR query completion, request download, CSV import and screening. Synthetic samples exist only in test processes, not deployed observation data.
+
+## Mission and coverage controls
+
+Mission / observing program → Instrument → Product / observation filters operate on the same event selection as dates, category, source, status, map area and timeline. Options show total loaded counts; zero-count known missions remain selectable with an explanation of their access state. EONET and DONKI are labeled aggregated/multi-mission programs; unknown source spacecraft are never guessed. FIRMS sensor products and explicit satellite fields distinguish Terra, Aqua, Suomi NPP, NOAA-20 and NOAA-21. AppEEARS product prefixes distinguish Terra/Aqua/ECOSTRESS. PACE imports retain their instrument and product. Imported normalized JSON may specify mission/instrument/product explicitly. Exports include those attribution fields and mission filter settings.
+
+The ledger and inspector show mission/instrument attribution. Choosing a mission disables unrelated imagery options and clears an incompatible active overlay. Images remain separate from event counts. A map summary distinguishes located Earth records from sky/space/unlocalized records in the ledger.
+
+Each category shows matching / total loaded counts. Expand Data coverage for the implemented access mode, pending adapters and import requirements. Air pollution, ocean/water and UAP categories are not automatically populated: numerical PACE data requires import, other environmental adapters remain pending, and no UAP database is connected. Empty selections explain whether ingestion is missing or existing records were filtered out; a full-date-range action can reveal loaded records without changing mission/category selections.
