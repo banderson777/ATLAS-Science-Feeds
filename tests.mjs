@@ -48,3 +48,8 @@ assert.throws(()=>importPursueDocuments('[{"id":"x","title":"x","url":"https://w
 assert.throws(()=>importPursueDocuments('[{"id":"x","title":"x","url":"https://www.war.gov/x","publishedAt":"2026-02-30"}]'));
 assert.equal(importUAP('id,title,occurred_at\nx,Reviewed case,2023-10-01T00:00:00Z\n','DoW PURSUE')[0].source,'DoW PURSUE');
 console.log('PURSUE official-domain validation, document/event separation, incident/release date separation, and report importer passed.');
+const {mapReference,orbitalReference}=await import('./dist/map-reference.mjs');
+const spaceEvent={id:'space-test',source:'Fermi GCN',type:'Gamma / radiation',frame:'sky',time:'2026-10-01T00:00:00Z',raDegrees:120,decDegrees:5,orbitReference:{lat:11,lon:-76,role:'spacecraft subpoint',spacecraft:'Fermi'}};
+assert.equal(mapReference(spaceEvent).kind,'orbit');assert.equal(mapReference(spaceEvent,false),null);assert.equal(spaceEvent.lat,undefined);assert.equal(spaceEvent.frame,'sky');assert.equal(orbitalReference({...spaceEvent,orbitReference:{lat:91,lon:0,role:'spacecraft subpoint'}}),null);assert.equal(mapReference({...spaceEvent,orbitReference:undefined}),null);
+assert.equal(correlate([spaceEvent,{...spaceEvent,id:'space2',source:'Other'}],20000,24).length,0);
+console.log('Orbital display references preserve native sky frames and stay excluded from Earth correlations.');

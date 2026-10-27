@@ -68,7 +68,13 @@ def main():
   try:
    events=parse(read(url),url)
    if not events:raise ValueError('No event rows parsed; previous snapshot retained')
-   times=[e['time'] for e in events];old['sources'][name]={'url':url,'retrievedAt':now,'start':min(times),'end':max(times),'events':events,'status':'available'};print(name+': '+str(len(events))+' events',flush=True)
+   priorrefs={e['id']:e['orbitReference'] for e in old['sources'].get(name,{}).get('events',[]) if e.get('orbitReference')}
+   for e in events:
+    if e['id'] in priorrefs:e['orbitReference']=priorrefs[e['id']]
+   coverage=old['sources'].get(name,{}).get('orbitCoverage')
+   times=[e['time'] for e in events];old['sources'][name]={'url':url,'retrievedAt':now,'start':min(times),'end':max(times),'events':events,'status':'available'}
+   if coverage:old['sources'][name]['orbitCoverage']=coverage
+   print(name+': '+str(len(events))+' events',flush=True)
   except Exception as ex:
    prior=old['sources'].get(name,{'url':url,'events':[]});prior.update(lastAttemptAt=now,lastError=str(ex),status='stale' if prior['events'] else 'unavailable');old['sources'][name]=prior;print(name+': unavailable; previous snapshot retained',flush=True)
  tmp=dest.with_suffix('.tmp');tmp.write_text(json.dumps(old));tmp.replace(dest)
