@@ -5,3 +5,13 @@ assert(validEvent(a));assert(!validEvent({...a,lat:100}));assert(!validEvent({..
 assert(Math.abs(km(a,{...a,lon:1})-111.195)<.01);assert(Math.abs(km({...a,lon:179.9},{...a,lon:-179.9})-22.239)<.01);
 const b={...a,id:'b',source:'two',time:'2026-01-01T01:00:00Z',lon:.1};assert.equal(correlate([a,b],20,2).length,1);assert.equal(correlate([a,b],1,2).length,0);assert.equal(correlate([a,b],20,.5).length,0);assert.equal(correlate([a,{...b,source:'one'}],20,2).length,0);assert.equal(correlate([a,{...b,frame:'space'}],20,2).length,0);
 console.log('All scientific screening and validation checks passed.');
+import {csvRows,firmsEvents,gibsURL,pointTask} from './dist/science.mjs';
+assert.deepEqual(csvRows('a,b\r\n"hello, world","a""b"\r\n'),[{a:'hello, world',b:'a"b'}]);
+assert.throws(()=>csvRows('a\n"bad'));
+const f=firmsEvents('latitude,longitude,acq_date,acq_time,satellite,confidence,frp\n0,0,2026-10-25,5,Terra,80,4.2\n','MODIS_NRT')[0];
+assert.equal(f.time,'2026-10-25T00:05:00Z');assert(validEvent(f));assert.equal(f.status,'Insufficient data');assert.equal(f.fireRadiativePowerMW,'4.2');
+assert(gibsURL('temperature','2024-01-15').includes('GoogleMapsCompatible_Level7/{z}/{y}/{x}.png'));assert.throws(()=>gibsURL('wrong','2024-01-15'));
+const task=pointTask({product:'ECO_L2T_LSTE.002',layer:'LST',latitude:0,longitude:0,start:'2024-01-01',end:'2024-01-02'});assert.equal(task.params.dates[0].startDate,'01-01-2024');assert.equal(task.task_type,'point');assert.throws(()=>pointTask({product:'x',layer:'x',latitude:91,longitude:0,start:'2024-01-01',end:'2024-01-02'}));
+console.log('CSV normalization, thermal provenance, GIBS URL and extraction task checks passed.');
+import {tgfEvents} from './dist/science.mjs';
+const tg=tgfEvents('OS_ID,Date,UTC,MET,Spacecraft_Lat\noTGF080711001,2008-07-11,00:01:02.123456,123,20\n')[0];assert(validEvent(tg));assert.equal(tg.frame,'space');assert.equal(tg.lat,undefined);assert(tg.time.includes('.123456'));assert.equal(tgfEvents('OS_ID,Date,UTC\nnot-a-tgf,2008-07-11,00:01:02\n').length,0);
