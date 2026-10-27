@@ -29,9 +29,9 @@ export const categoryCoverage={
  'Air pollution':{state:'Numerical import required',note:'No AirNow, AQS, OpenAQ or TEMPO numerical feed is connected. PACE aerosol measurements can be downloaded/imported. Imagery alone does not populate this category.'},
  'Ocean / water':{state:'Numerical import required',note:'PACE imagery and file discovery are available, but numerical PACE observations must be downloaded/imported. PO.DAAC, Argo and DART adapters remain pending.'},
  'UAP report':{state:'Historical case snapshot + authorized imports',note:'NARA Blue Book case references are loaded for historical dates. Use UAP research → Show UAP archive. These are archival references, not verified sightings or a live feed. GEIPAN is unavailable; NUFORC/MUFON need authorized exports.'},
- 'Magnetic / plasma':{state:'Adapter pending',note:'CDAWeb, SSCWeb and Swarm measurements are not ingested. Normalized JSON import is available.'},
+ 'Magnetic / plasma':{state:'Global Kp snapshot + archive adapters',note:'NOAA planetary Kp loads automatically and plots in Activity plots. CDAWeb, SSCWeb and Swarm measurements are not yet ingested.'},
  'Ground deformation':{state:'Adapter pending',note:'OPERA/EGMS displacement ingestion and anomaly extraction are not connected.'},
  'Industrial':{state:'Adapter pending',note:'Facility emissions and operating records are not ingested; no facility attribution is inferred.'},
- 'Aircraft / launches':{state:'Fireballs only + imports',note:'CNEOS fireballs load automatically. Flight tracks, rocket launches and reentry adapters remain pending.'},
+ 'Aircraft / launches':{state:'Launch snapshot + imports',note:'The Space Devs supplies 100 recent completed launches and launch-pad coordinates. Aircraft tracks and reentry coverage remain pending; fireballs are in Other.'},
  'Other':{state:'Import supported',note:'Additional normalized observations can be imported. Directory listings do not imply active ingestion.'}
 };

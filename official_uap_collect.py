@@ -11,6 +11,7 @@ def period(value):
  for fmt,precision in [('%m/%d/%Y','day'),('%B %d, %Y','day'),('%B, %Y','month'),('%B %Y','month'),('%Y','year')]:
   try:a=dt.datetime.strptime(s,fmt)
   except ValueError:continue
+  if a.year<1800 or a.date()>dt.datetime.now(dt.timezone.utc).date():return None
   b=a
   if precision=='month':b=a.replace(day=calendar.monthrange(a.year,a.month)[1])
   if precision=='year':b=a.replace(month=12,day=31)
@@ -52,6 +53,7 @@ def build():
   title=r['Title'].strip();identity=hashlib.sha256((title+'|'+r['PDF | Image Link']+'|'+r['DVIDS Video ID']).encode()).hexdigest()[:20]
   if identity in seen:continue
   seen.add(identity);pub=period(r['Release Date']);dates=period(r['Incident Date']);doc={'id':'pursue:'+identity,'title':title,'source':'DoW PURSUE','kind':'Official released file index','agency':r['Agency'],'fileType':r['Type'],'url':r['PDF | Image Link'] or 'https://www.war.gov/ufo/','originalIncidentDate':r['Incident Date'],'locationLabel':r['Incident Location'],'publishedAt':pub[0][:10] if pub else None,'description':r['Description Blurb'],'relatedFileReferences':{'videoPairing':r['Video Pairing'],'pdfPairing':r['PDF Pairing'],'dvidsVideoId':r['DVIDS Video ID']},'retrievedAt':captured}
+  if not dates and r['Incident Date'].strip() not in ['', 'N/A']:doc['dateQuality']='Unparsed or implausible incident date; omitted from timeline, original text retained'
   if dates:doc.update(incidentStart=dates[0][:10],incidentEnd=dates[1][:10],datePrecision=dates[2])
   docs.append(doc)
  if not docs:raise ValueError('Empty PURSUE index; existing snapshot preserved')

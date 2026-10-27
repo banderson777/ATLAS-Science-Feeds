@@ -11,3 +11,5 @@
 .orbital-marker{color:#ffb5ed;font-size:25px;font-weight:bold;line-height:20px;text-align:center;text-shadow:0 0 3px #000,0 0 5px #000;background:transparent;border:0}
 
 #skyChart{display:block;width:100%;height:auto;background:#091522;border:1px solid #26394d;border-radius:12px}#skyChart text{fill:#a9bdcf;font-size:13px}#skyChart circle[role=button]{cursor:pointer}#skyChart circle:focus{stroke:#fff;stroke-width:3px}#skyLedger{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:8px;margin-top:20px}.sky-record{color:inherit;text-align:left;min-width:0}
+
+#categoryShortcuts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr));gap:8px}.category-discovery{margin:20px 0}.category-shortcut{text-align:left;line-height:1.6;padding:12px;background:#142435;color:#dbe8f3;border:1px solid #36546d;border-radius:10px}.activity-chart{width:100%;height:auto;display:block;background:#091522;border-radius:8px}.activity-chart text{fill:#a9bdcf;font-size:13px}
