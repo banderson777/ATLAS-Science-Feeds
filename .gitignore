@@ -10,3 +10,10 @@ preview-uap.png
 environment_probe.py
 fetch_aqs.py
 preview-range.png
+
+access-check.cjs
+pursue-index.html
+aaro-index.html
+pursue-index.json
+aaro-index.json
+pursue-public-index.csv
