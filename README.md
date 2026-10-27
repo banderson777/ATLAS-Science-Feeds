@@ -55,3 +55,28 @@ python3 normalize_temperature.py downloads/your-point-file.csv --value-column YO
 Column names, date format, units and scaling must match the actual export and product metadata. Import `temperature-events.json` through the dashboard. Neither an elevated temperature nor a gamma-ray trigger is automatically an unknown-source anomaly.
 
 The official Fermi offline-search CSV can also be imported under Data connections. This preserves raw catalog fields and time precision but does not infer an atmospheric location from spacecraft coordinates. Related TTE instrument files are FITS; the catalog tables themselves are CSV.
+
+## PACE integration
+
+The imagery selector includes OCI chlorophyll-a, OCI/HARP2/SPEXone true color, and OCI photosynthetically available radiation, using verified NASA GIBS EPSG:3857 layer IDs. Chlorophyll and light layers show NASA color legends. Images are context and are not included in event counts. No aerosol numerical product is inferred from true-color imagery.
+
+**Data connections → PACE** provides instrument/collection selection, processing version, coverage, live CMR granule searches for the current map region and main date range (50-result display cap), original data links and downloadable `pace-request.json`. `pace_discover.py` refreshes the paginated public collection metadata snapshot; 134 collections were found at build time. CMR discovery covers standard/provisional products, not necessarily all diagnostic/test products. Downloading numerical science files requires Earthdata Login. No authenticated PACE download was performed during development.
+
+The Python client and dependency list are downloadable from the app:
+
+```sh
+python3 -m pip install -r requirements-pace.txt
+python3 pace.py search pace-request.json --limit 10
+python3 pace.py download pace-request.json --output pace-data --limit 50
+python3 pace.py extract FILE.nc --variable chlor_a --latitude 40 --longitude -70 --time 2026-10-25T12:00:00Z --version 3.2 --product PACE_OCI_L3M_BGC --output pace.csv
+```
+
+`pace.py extract` supports mapped Level-3 files with one-dimensional latitude/longitude and a scalar variable after point selection. It does not process Level-2 swath geolocation, spectra with extra dimensions, or every PACE product. Time must be supplied explicitly with UTC/offset and must reflect the actual acquisition or composite reference time. Default time uncertainty is one day; adjust for the product. Xarray handles CF fill values and scale/offset. File processing-version metadata, when present, must match the supplied version.
+
+Extracted measurements default to `quality_pass=false`. A documented quality variable and rejection bitmask can be supplied with `--quality-variable FLAGS --reject-mask MASK`; the user must ensure the mask covers the product's relevant conditions. Alternatively review the original product quality before editing quality_pass in the CSV. Numerical validity alone does not certify quality. All samples retain units, product, instrument, version, granule ID, time and quality notes.
+
+**Candidate screening** is opt-in and uses imported PACE CSVs only. Groups are separated by exact coordinate, metric, units, processing version, product and instrument. A point needs at least the user-selected number of earlier quality-passed independent samples (default 10; rolling maximum 100). Duplicate timestamps/granules are excluded. A candidate must exceed both a median/MAD threshold (default 5 robust deviations) and a minimum absolute change (default 0.1 in the supplied units). Zero-spread baselines are skipped. Candidates receive `Unknown source`, detector settings, baseline statistics, dates and the original observation ID. They are not evidence of toxicity, harmful blooms, pollution or a particular emitter. Seasonal baselines, exposure/coverage corrections and causation are not modeled. Re-running screening replaces previous PACE screening results, with persisted reviews reapplied by observation ID.
+
+PACE imports remain session-local; export records to preserve observations and derived candidates. Public imagery and metadata discovery work without a password; local authenticated downloads use interactive login with credential persistence disabled. There is no unattended PACE ingestion job.
+
+Checks: JavaScript quality/baseline/provenance tests; Python request validation and mapped NetCDF extraction tests; browser checks for real GIBS tiles, public CMR query completion, request download, CSV import and screening. Synthetic samples exist only in test processes, not deployed observation data.

@@ -15,3 +15,11 @@ const task=pointTask({product:'ECO_L2T_LSTE.002',layer:'LST',latitude:0,longitud
 console.log('CSV normalization, thermal provenance, GIBS URL and extraction task checks passed.');
 import {tgfEvents} from './dist/science.mjs';
 const tg=tgfEvents('OS_ID,Date,UTC,MET,Spacecraft_Lat\noTGF080711001,2008-07-11,00:01:02.123456,123,20\n')[0];assert(validEvent(tg));assert.equal(tg.frame,'space');assert.equal(tg.lat,undefined);assert(tg.time.includes('.123456'));assert.equal(tgfEvents('OS_ID,Date,UTC\nnot-a-tgf,2008-07-11,00:01:02\n').length,0);
+import {parsePACE,screenPACE,paceQuery} from './dist/pace.mjs';
+const paceHeader='id,time,latitude,longitude,metric,value,units,version,quality_pass,product,granule_id\n';
+const paceLines=Array.from({length:11},(_,i)=>`p${i},2026-01-${String(i+1).padStart(2,'0')}T12:00:00Z,40,-70,chlor_a,${i===10?20:1+i%3*.1},mg m-3,3.2,true,PACE_OCI_L3M_BGC,g${i}`).join('\n');
+const pr=parsePACE(paceHeader+paceLines);assert(pr.every(validEvent));const result=screenPACE(pr);assert.equal(result.events.length,1);assert.equal(result.events[0].status,'Unknown source');assert.equal(result.events[0].detector.baselineSamples,10);assert.equal(result.events[0].derivedFrom,'pace:p10');
+assert.equal(screenPACE(pr.map((e,i)=>i===10?{...e,processingVersion:'3.3'}:e)).events.length,0);assert.equal(screenPACE(pr.map(e=>({...e,qualityPassed:false}))).events.length,0);assert.equal(screenPACE(pr.map(e=>({...e,value:1}))).events.length,0);
+assert.equal(screenPACE(pr.slice(0,5)).events.length,0);assert.throws(()=>parsePACE(paceHeader+'bad,2026-01-01,40,-70,chlor_a,1,mg m-3,3.2,true,x,g1'));
+assert(paceQuery('C123-OB_CLOUD','2026-01-01','2026-01-02',[-75,30,-70,40]).includes('collection_concept_id=C123-OB_CLOUD'));assert.throws(()=>paceQuery('x','2026-01-01','2026-01-02'));assert(gibsURL('paceChlorophyll','2026-01-01').includes('OCI_PACE_Chlorophyll_a'));
+console.log('PACE quality, baseline isolation, anomaly provenance, imagery and discovery checks passed.');
