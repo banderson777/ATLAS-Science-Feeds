@@ -41,3 +41,10 @@ const detection={...environmental,id:'detected',source:'other',analysisRole:'cat
 assert.equal(correlate([environmental,detection],100,24).length,0);
 assert.equal(correlate([environmental,detection],100,24,{includeMeasurementContext:true})[0].contextOnly,true);
 console.log('Environmental measurements excluded from event correlations by default; optional pairs labeled context-only.');
+const {importPursueDocuments}=await import('./dist/uap.mjs');
+const pursueDocs=importPursueDocuments(JSON.stringify([{id:'case-doc-1',title:'Official case analysis',url:'https://www.war.gov/medialink/ufo/example.pdf',publishedAt:'2026-08-07',incidentStart:'2023-10-01',incidentEnd:'2023-10-31'}]));
+assert.equal(pursueDocs[0].publishedAt,'2026-08-07');assert.equal(pursueDocs[0].incidentStart,'2023-10-01');assert.equal(pursueDocs[0].time,undefined);assert.equal(pursueDocs[0].lat,undefined);
+assert.throws(()=>importPursueDocuments('[{"id":"x","title":"x","url":"https://war.gov.evil.test/x"}]'));
+assert.throws(()=>importPursueDocuments('[{"id":"x","title":"x","url":"https://www.war.gov/x","publishedAt":"2026-02-30"}]'));
+assert.equal(importUAP('id,title,occurred_at\nx,Reviewed case,2023-10-01T00:00:00Z\n','DoW PURSUE')[0].source,'DoW PURSUE');
+console.log('PURSUE official-domain validation, document/event separation, incident/release date separation, and report importer passed.');
