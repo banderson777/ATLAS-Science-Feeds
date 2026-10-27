@@ -125,7 +125,7 @@ $('uapCSV').onchange=async e=>{try{const f=e.target.files[0];if(!f)return;if(f.s
 $('includeReportContext').onchange=()=>{$('pairs').textContent='—';$('matches').textContent='Correlation mode changed. Run analysis again. Approximate report context does not locate an object or establish causation.'};
 loadUAP();
 
-$('openUAPResearch').onclick=()=>openTab('uap');
+
 
 function evidenceKind(e){const k=e.evidenceKind||'catalog event';return k.charAt(0).toUpperCase()+k.slice(1)}
 function dailyDates(a,b){const start=Date.parse(a+'T00:00:00Z'),end=Date.parse(b+'T00:00:00Z'),n=Math.round((end-start)/864e5)+1;if(!Number.isFinite(n)||n<1)throw Error('Choose a valid date range');if(n>31)throw Error('Daily imagery overlays support up to 31 days. Shorten the range or use single-day playback. Event plotting supports longer ranges.');return Array.from({length:n},(_,i)=>new Date(start+i*864e5).toISOString().slice(0,10))}
