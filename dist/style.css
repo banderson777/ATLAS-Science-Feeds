@@ -15,3 +15,5 @@
 #categoryShortcuts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr));gap:8px}.category-discovery{margin:20px 0}.category-shortcut{text-align:left;line-height:1.6;padding:12px;background:#142435;color:#dbe8f3;border:1px solid #36546d;border-radius:10px}.activity-chart{width:100%;height:auto;display:block;background:#091522;border-radius:8px}.activity-chart text{fill:#a9bdcf;font-size:13px}
 
 .uap-reference-cluster{display:grid;place-items:center;background:#21152d;border:2px solid #e8a7ff;border-radius:50%;color:#ffeaff;box-shadow:0 0 0 3px #120c19aa;font:bold 13px sans-serif}.uap-reference-cluster span{line-height:1}#uapGroupRecords .sky-record{display:block;width:100%;overflow-wrap:anywhere}
+
+.event-description{border-left:3px solid var(--accent);background:#0e1a25;padding:12px 14px;margin:16px 0;border-radius:4px}.event-description h3{margin:0 0 7px;font-size:12px;color:var(--accent)}.event-description p{margin:0;line-height:1.65;overflow-wrap:anywhere}
