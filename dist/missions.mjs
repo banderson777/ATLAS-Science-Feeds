@@ -12,7 +12,7 @@ export const missionDirectory={
  'EONET (aggregated reports)':{mode:'Natural-hazard feed',note:'EONET is an aggregated hazard reporting program, not a satellite mission. These records do not identify a specific observing mission in the normalized feed.'},
  'USGS seismic networks':{mode:'Earthquake feed',note:'USGS provides cataloged seismic events. These are network observations, not satellite mission measurements.'},
  'CNEOS fireball program':{mode:'Fireball feed / snapshot',note:'Public fireball records have incomplete location and reporting coverage. Individual detecting sensors are not identified here.'},
- 'UAP reporting programs':{mode:'No connected report database',note:'NUFORC, MUFON, GEIPAN and released government records are listed as prospective sources. No UAP report archive is ingested. Access, reuse and source-specific adapters remain pending. Normalized JSON import is available.'},
+ 'UAP reporting programs':{mode:'NARA historical index + authorized report imports',note:'NARA Blue Book archival case references load from the published snapshot. Open UAP research and use Show UAP archive to view historical dates. City markers are approximate reported areas, not object positions. GEIPAN endpoints are unavailable; NUFORC/MUFON require authorized exports or permission.'},
  'Unspecified mission / program':{mode:'Record metadata required',note:'These records do not carry sufficient mission attribution. Source and event type remain available; no spacecraft identity is guessed.'}
 };
 export function missionOf(e){let mission=typeof e.mission==='string'&&e.mission.trim()?e.mission.trim():null;let instrument=typeof e.instrument==='string'&&e.instrument.trim()?e.instrument.trim():null;let product=typeof e.product==='string'&&e.product.trim()?e.product.trim():null;const s=e.source||'',p=typeof e.product==='string'?e.product:'';
@@ -28,7 +28,7 @@ export const categoryCoverage={
  'Gamma / radiation':{state:'Historical trigger snapshots',note:'Fermi and CALET triggers are loaded. Most have no Earth source coordinates. Use the ledger or expand dates to inspect historical records.'},
  'Air pollution':{state:'Numerical import required',note:'No AirNow, AQS, OpenAQ or TEMPO numerical feed is connected. PACE aerosol measurements can be downloaded/imported. Imagery alone does not populate this category.'},
  'Ocean / water':{state:'Numerical import required',note:'PACE imagery and file discovery are available, but numerical PACE observations must be downloaded/imported. PO.DAAC, Argo and DART adapters remain pending.'},
- 'UAP report':{state:'No report database connected',note:'UAP sources are directory entries only. Access/reuse checks and report adapters are pending; no sightings are automatically loaded.'},
+ 'UAP report':{state:'Historical case snapshot + authorized imports',note:'NARA Blue Book case references are loaded for historical dates. Use UAP research → Show UAP archive. These are archival references, not verified sightings or a live feed. GEIPAN is unavailable; NUFORC/MUFON need authorized exports.'},
  'Magnetic / plasma':{state:'Adapter pending',note:'CDAWeb, SSCWeb and Swarm measurements are not ingested. Normalized JSON import is available.'},
  'Ground deformation':{state:'Adapter pending',note:'OPERA/EGMS displacement ingestion and anomaly extraction are not connected.'},
  'Industrial':{state:'Adapter pending',note:'Facility emissions and operating records are not ingested; no facility attribution is inferred.'},

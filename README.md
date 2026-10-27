@@ -88,3 +88,24 @@ Mission / observing program → Instrument → Product / observation filters ope
 The ledger and inspector show mission/instrument attribution. Choosing a mission disables unrelated imagery options and clears an incompatible active overlay. Images remain separate from event counts. A map summary distinguishes located Earth records from sky/space/unlocalized records in the ledger.
 
 Each category shows matching / total loaded counts. Expand Data coverage for the implemented access mode, pending adapters and import requirements. Air pollution, ocean/water and UAP categories are not automatically populated: numerical PACE data requires import, other environmental adapters remain pending, and no UAP database is connected. Empty selections explain whether ingestion is missing or existing records were filtered out; a full-date-range action can reveal loaded records without changing mission/category selections.
+
+## UAP connections
+
+**UAP research** loads a published snapshot from the official U.S. National Archives sanitized Project Blue Book case-file metadata index and links to FAA, NRC, ODNI and DoD document collections. It does not download the very large media bundles or copy witness narratives. Use **Show UAP archive in map & timeline** to select UAP records and their historical date range. The default recent date range will not show historical case references.
+
+These are **archival case references**, not independently verified sightings. Structured case coverage periods are retained; when absent, a month/year explicitly present in a catalog title can supply a case reference period, with its provenance labeled. Document creation/release dates are not substituted. Undated or unsupported references remain in the separate document list, not the event timeline. File counts are not counts of independent observations. The source export contains one missing comma between otherwise valid top-level JSON objects; the collector decodes complete objects sequentially, records the separator defect, and never repairs field values.
+
+Where an exact, unambiguous US city/state name matches the openly licensed GeoNames cities15000 gazetteer, a **city reference point** is shown as a hollow marker. It is not an object localization. Ambiguous, small-town, military-site and non-US names remain unmapped. GeoNames attribution and source IDs are retained. There is no invented numeric uncertainty radius.
+
+Approximate UAP report references are **excluded from default proximity correlations**. Optional **Include approximate UAP report context** compares case date intervals and city reference-point distances, labeling matches as context-only. This does not establish coincident physical events, source locations, causation or anomaly confirmation. Authorized imported reports can carry an explicit source-localization/precision review flag; unreviewed reports stay excluded by default.
+
+`python3 uap_collect.py` refreshes official metadata and the gazetteer. It retains the last good case snapshot on collection failure. It is a manual collector, not a live surveillance subscription. Metadata for agency collections is not added as sighting events. Published snapshot freshness and source access states are shown in UAP research.
+
+Connection limits verified during this build:
+
+- **GEIPAN:** official CSV download endpoints return HTTP 404. Authorized normalized CSV import is supported, preserving original classifications. Its terms limit copying to private/educational purposes with CNES credit; no GEIPAN database was fetched or republished.
+- **NUFORC:** automated requests returned HTTP 403. No official API was verified. Authorized export import is supported; no scraping or third-party scraped substitutes are included.
+- **MUFON:** requires appropriate membership/access and reuse permission. No CMS data was retrieved.
+- **AARO:** the public case index returned HTTP 403 in this environment. Original official links and authorized import remain available.
+
+Authorized report CSVs require `id,title,occurred_at` with timezone-aware occurrence time. Optional fields include location, coordinates, original classification, reported/published times and uncertainty. No source date is silently interpreted as an occurrence timestamp. GEIPAN A maps to Known source, D/D1/D2 to Unknown source, and B/C to Insufficient data while keeping their distinct original classifications. Imports remain session-local; export to preserve them. Source access restrictions are not bypassed.

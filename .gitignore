@@ -2,3 +2,7 @@ preview.png
 *.tmp
 __pycache__/
 inspect_sources.py
+uap_probe.py
+uap_nara_probe.py
+.cache-uap/
+preview-uap.png
