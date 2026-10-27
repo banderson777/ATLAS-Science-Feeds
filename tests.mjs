@@ -36,3 +36,8 @@ assert.throws(()=>importUAP('id,occurred_at\nu1,2026-01-01\n','NUFORC'));assert.
 const context={...a,id:'uap-context',type:'UAP report',source:'NARA Blue Book',time:'2026-01-01T00:00:00Z',intervalEnd:'2026-01-31T23:59:59Z',temporalCorrelationEligible:false,spatialCorrelationEligible:false};const nearby={...b,time:'2026-01-20T12:00:00Z'};assert.equal(correlate([context,nearby],20,1).length,0);const cx=correlate([context,nearby],20,1,{includeReportContext:true});assert.equal(cx.length,1);assert.equal(cx[0].gap,0);assert(cx[0].contextOnly);console.log('UAP classification, occurrence-time validation and context-only correlation checks passed.');
 
 import {inTimeWindow} from './dist/core.mjs';assert(inTimeWindow(context,Date.parse('2026-01-15T00:00:00Z'),Date.parse('2026-01-16T00:00:00Z')));assert(!inTimeWindow(context,Date.parse('2026-02-01T00:00:00Z'),Date.parse('2026-02-02T00:00:00Z')));assert(!inTimeWindow(a,Date.parse('2026-01-15T00:00:00Z'),Date.parse('2026-01-16T00:00:00Z')));
+const environmental={id:'environment-context',source:'buoy',type:'Ocean / water',title:'Temperature',time:'2026-10-20T12:00:00Z',lat:1,lon:1,frame:'earth',status:'Insufficient data',analysisRole:'environmental context'};
+const detection={...environmental,id:'detected',source:'other',analysisRole:'catalog event'};
+assert.equal(correlate([environmental,detection],100,24).length,0);
+assert.equal(correlate([environmental,detection],100,24,{includeMeasurementContext:true})[0].contextOnly,true);
+console.log('Environmental measurements excluded from event correlations by default; optional pairs labeled context-only.');

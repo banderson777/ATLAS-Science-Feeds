@@ -6,3 +6,7 @@ uap_probe.py
 uap_nara_probe.py
 .cache-uap/
 preview-uap.png
+
+environment_probe.py
+fetch_aqs.py
+preview-range.png
