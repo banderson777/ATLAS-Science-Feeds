@@ -1,4 +1,5 @@
 export const missionDirectory={
+ 'Aura':{mode:'SO₂ imagery context; numerical connector pending',note:'Aura OMI sulfur-dioxide imagery is available as supporting context. It is not itself an eruption or emissions-event catalog.'},
  'PACE':{mode:'Imagery + discovery + imported measurements',note:'PACE imagery and collection discovery are available. Air-pollution and ocean/water records appear after numerical measurements are downloaded and imported under Data connections → PACE. Imagery tiles and file-search results are not event records.'},
  'Fermi':{mode:'Historical trigger snapshots + TGF import',note:'Gamma-ray trigger records are loaded from GCN snapshots. Sky directions and unlocalized space detections appear in the ledger, not as Earth map points. The direct TGF archive remains unavailable; offline CSV import is supported.'},
  'CALET':{mode:'Historical trigger snapshots',note:'CGBM trigger notices appear in the ledger. They do not provide an Earth source position. A trigger is not necessarily a confirmed burst.'},
@@ -21,6 +22,7 @@ export function missionOf(e){let mission=typeof e.mission==='string'&&e.mission.
  return {mission:mission||'Unspecified mission / program',instrument:instrument||'Not specified in record',product:product||e.metric||e.noticeType||(s.includes('TGF')?'TGF catalog':s.endsWith('GCN')?'Trigger notices':'Not specified in record')};}
 export function missionMatches(e,{mission='',instrument='',product=''}={}){const m=missionOf(e);return (!mission||m.mission===mission)&&(!instrument||m.instrument===instrument)&&(!product||m.product===product)}
 export const categoryCoverage={
+ 'Volcanic activity':{state:'Stored catalog + scheduled refresh',note:'NASA EONET volcano reports and original source links. Catalog points/polygons are not plume footprints; dates do not necessarily identify eruption onset.'},
  'Seismic':{state:'Automatic feed',note:'USGS earthquake observations load automatically.'},
  'Natural hazards':{state:'Automatic feed',note:'Curated EONET hazard reports load automatically; these are not raw instrument anomalies.'},
  'Space weather':{state:'Feed / dated snapshot',note:'DONKI flares and storms load automatically with a dated fallback.'},

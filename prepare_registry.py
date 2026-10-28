@@ -14,6 +14,7 @@ d=json.loads((r/'snapshot.json').read_text())
 for name,s in d['feeds'].items():
  data=s['data'];count=len(data['features']) if 'USGS' in name else len(data['events']) if 'EONET' in name else len(data.get('data',[])) if 'CNEOS' in name else len(data)
  out.append({'id':name,'file':'snapshot.json','category':'Seismic' if 'USGS' in name else 'Natural hazards / Fire' if 'EONET' in name else 'Other' if 'CNEOS' in name else 'Space weather','refreshMode':'scheduled','scope':'Rolling 30-day source window; historical coverage is not inferred','lastAttempt':s.get('retrievedAt'),'lastSuccess':s.get('retrievedAt'),'start':s.get('start'),'end':s.get('end'),'count':count,'state':'available','staleAfterHours':18})
+d=json.loads((r/'volcanoes.json').read_text());append('NASA EONET Volcanoes','volcanoes.json',d['events'],d);out[-1].update(refreshMode='scheduled',staleAfterHours=18)
 kp=next(s for s in out if s['id']=='NOAA SWPC Kp');kp.update(file='live-kp.json',refreshMode='scheduled',staleAfterHours=18)
 x=json.loads((r/'environment.json').read_text())['sources']['NOAA SWPC Kp'];(r/'live-kp.json').write_text(json.dumps({'events':x['events'],'retrievedAt':x['retrievedAt'],'start':x['start'],'end':x['end']}))
 (r/'source-registry-seed.json').write_text(json.dumps(out,indent=2));print('Registry entries',len(out))

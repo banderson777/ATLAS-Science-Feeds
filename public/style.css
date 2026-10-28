@@ -17,3 +17,5 @@
 .uap-reference-cluster{display:grid;place-items:center;background:#21152d;border:2px solid #e8a7ff;border-radius:50%;color:#ffeaff;box-shadow:0 0 0 3px #120c19aa;font:bold 13px sans-serif}.uap-reference-cluster span{line-height:1}#uapGroupRecords .sky-record{display:block;width:100%;overflow-wrap:anywhere}
 
 .event-description{border-left:3px solid var(--accent);background:#0e1a25;padding:12px 14px;margin:16px 0;border-radius:4px}.event-description h3{margin:0 0 7px;font-size:12px;color:var(--accent)}.event-description p{margin:0;line-height:1.65;overflow-wrap:anywhere}
+
+.volcano-reference-cluster{display:grid;place-items:center;background:#301d10;border:2px solid #ff9b57;border-radius:50%;color:#ffdfc2;box-shadow:0 0 0 3px #120c19aa;font:bold 13px sans-serif}#volcanoGroupRecords .sky-record{display:block;width:100%;overflow-wrap:anywhere}

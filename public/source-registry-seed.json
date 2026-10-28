@@ -447,5 +447,24 @@
     "count": 2,
     "state": "available",
     "staleAfterHours": 18
+  },
+  {
+    "id": "NASA EONET Volcanoes",
+    "file": "volcanoes.json",
+    "category": "Volcanic activity",
+    "refreshMode": "scheduled",
+    "scope": "EONET category-filtered backfill queried from 1980-01-01, status=all, limit=5000. Actual returned dates are shown; this curated catalog is not a complete global eruption history or a list of precise eruption onsets.",
+    "lastAttempt": "2026-10-27T21:41:50.905Z",
+    "lastSuccess": "2026-10-27T21:41:50.905Z",
+    "start": "1980-01-10T00:00:00Z",
+    "end": "2026-06-15T00:00:00Z",
+    "count": 1173,
+    "documents": 0,
+    "located": 1173,
+    "sky": 0,
+    "state": "available",
+    "error": null,
+    "geography": "{\"south\": -59.063, \"north\": 65.756, \"west\": -178.794, \"east\": 179.58}",
+    "staleAfterHours": 18
   }
 ]
