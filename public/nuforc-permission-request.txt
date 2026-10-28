@@ -1,0 +1,21 @@
+Draft — not sent
+To: support@nuforc.org
+Subject: Permission request: NUFORC report data in a privately hosted research dashboard
+
+Hello NUFORC team,
+
+I am developing ATLAS Event Observatory, a privately hosted research dashboard that compares reported UAP observations with science and environmental observations. I would like to request written permission for the following use of NUFORC data.
+
+Intended use: import authorized public-report data into a dashboard restricted to me, plot reported areas and dates with their uncertainty, and investigate time/location associations. Reports would remain clearly attributed to NUFORC, with links back to the original pages. A report or source tier would not be presented as a verified object or an independent confirmation.
+
+Requested fields, subject to your approval: report ID and URL; occurrence date/time and timezone/precision; report and publication dates; city/state/country or approved coordinates and location precision; shape, reported duration, witness count, source tier and explanation certainty; and an approved short summary or narrative excerpt. I do not need witness names, contact information, private administrative fields or media files.
+
+Please clarify whether you can authorize extraction/import, private cloud hosting and storage, summaries, research correlation analysis, and the display of permitted records to a single authorized user. I am not requesting permission to publicly redistribute, mirror, sell, publish a dataset, or train models on the reports.
+
+Is an official export, documented API, or research license available? Please specify permitted fields, update cadence, rate limits, attribution requirements, retention/deletion conditions, hosting restrictions and any fees. I can adjust the design to fit the permission granted.
+
+Please let me know the process for obtaining permission signed by an authorized NUFORC representative.
+
+Thank you,
+[Your name]
+[Your contact details]
