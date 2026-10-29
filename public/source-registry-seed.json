@@ -466,5 +466,24 @@
     "error": null,
     "geography": "{\"south\": -59.063, \"north\": 65.756, \"west\": -178.794, \"east\": 179.58}",
     "staleAfterHours": 18
+  },
+  {
+    "id": "UCDP Candidate",
+    "file": "conflicts.json",
+    "category": "Conflict / war",
+    "refreshMode": "published snapshot",
+    "scope": "Global January\u2013September 2026 candidate release; lethal organized violence under UCDP definitions, not all conflicts, protests or military activity. Delayed provisional snapshot, not live.",
+    "lastAttempt": "2026-10-28T13:13:01.301316+00:00",
+    "lastSuccess": "2026-10-28T13:13:01.301316+00:00",
+    "start": "2026-01-01T00:00:00Z",
+    "end": "2026-10-04T23:59:59.999Z",
+    "count": 16633,
+    "documents": 0,
+    "located": 16633,
+    "sky": 0,
+    "state": "available",
+    "error": null,
+    "geography": "79 countries; source-coded points include broad administrative references",
+    "staleAfterHours": 1080
   }
 ]

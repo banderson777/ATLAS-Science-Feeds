@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict';
+import {fieldColor,fields} from './public/weather.mjs';
 import {weatherResponse} from './lib/weather.mjs';
 const data=new Map(),bucket={async get(k){return data.has(k)?{json:async()=>JSON.parse(data.get(k))}:null},async put(k,v){data.set(k,v)}};
 const original=globalThis.fetch;let calls=0;
@@ -9,3 +10,6 @@ const saved=JSON.parse(data.get('weather/radar.json'));saved.retrievedAt='2000-0
 assert.equal((await weatherResponse(new URL('https://atlas.invalid/?kind=invalid'),bucket)).status,400);
 assert.equal((await weatherResponse(new URL('https://atlas.invalid/?kind=model'),bucket)).status,502);
 globalThis.fetch=original;console.log('PASS weather cache, stale retention, failure status and source allowlist');
+
+assert.equal(new Set(Object.keys(fields).map(k=>fieldColor(k,fields[k].min))).size,4);for(const [k,f] of Object.entries(fields)){assert.equal(fieldColor(k,f.min-100),fieldColor(k,f.min));assert.equal(fieldColor(k,f.max+100),fieldColor(k,f.max));assert.notEqual(fieldColor(k,f.min),fieldColor(k,f.max))}
+console.log('PASS distinct weather palettes and clamped scalar scales');
