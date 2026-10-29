@@ -1,0 +1,10 @@
+import assert from 'node:assert/strict';
+import {correlate} from './public/core.mjs';
+import {associationGroups} from './public/associations.mjs';
+const event=(id,h,lon,source=id)=>({id,source,title:id,type:'Other',time:`2026-10-01T${h}:00:00Z`,frame:'earth',lat:0,lon,status:'Known source'});
+const a=event('a','01',0),b=event('b','12',.5),c=event('c','23',1),far=event('far','12',100),tomorrow={...event('tomorrow','00',0),time:'2026-10-02T00:00:00Z'};
+let links=correlate([a,b,c,far,tomorrow],70,24,{sameDay:true,day:'2026-10-01'});assert.equal(links.length,2);const groups=associationGroups(links);assert.equal(groups.length,1);assert.equal(groups[0].events.length,3);assert.equal(groups[0].links.length,2);assert.equal(groups[0].day,'2026-10-01');assert.equal(correlate([c,tomorrow],1000,2,{sameDay:true}).length,0);assert.equal(correlate([c,tomorrow],1000,2).length,1);
+assert.equal(correlate([a,{...b,source:a.source}],70,24,{sameDay:true}).length,0);assert.equal(correlate([a,{...b,source:a.source}],70,24,{sameDay:true,includeSameSource:true}).length,1);
+const report={...a,id:'report',type:'UAP report',time:'2026-09-01T00:00:00Z',intervalEnd:'2026-11-01T00:00:00Z'};assert.equal(correlate([report,b],70,24,{sameDay:true,day:'2026-10-01'}).length,0);assert.equal(correlate([report,b],70,24,{sameDay:true,day:'2026-10-01',includeReportContext:true})[0].contextOnly,true);
+const multi=correlate([report,b,tomorrow],1000,24,{sameDay:true,includeReportContext:true});assert.equal(associationGroups(multi).length,2,'Broad interval must not join different UTC-day groups');
+console.log('PASS same-day/date filtering, three-member transitive groups, distinct date groups, distance, source exclusion and approximate-context opt-in');
