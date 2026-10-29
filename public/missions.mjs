@@ -23,6 +23,8 @@ export function missionOf(e){let mission=typeof e.mission==='string'&&e.mission.
  return {mission:mission||'Unspecified mission / program',instrument:instrument||'Not specified in record',product:product||e.metric||e.noticeType||(s.includes('TGF')?'TGF catalog':s.endsWith('GCN')?'Trigger notices':'Not specified in record')};}
 export function missionMatches(e,{mission='',instrument='',product=''}={}){const m=missionOf(e);return (!mission||m.mission===mission)&&(!instrument||m.instrument===instrument)&&(!product||m.product===product)}
 export const categoryCoverage={
+ 'Violence against civilians':{state:'UCDP one-sided violence',note:'Source-coded one-sided violence, displayed separately from armed conflict. This is not a terrorism classification.'},
+ 'Terrorist attack':{state:'Source-attributed import required',note:'No dedicated terrorism event dataset is loaded. An explicit source assessment and citation are required; UCDP records are never inferred to be terrorism.'},
  'Conflict / war':{state:'UCDP candidate snapshot',note:'Provisional lethal organized-violence reports; country, conflict and participant filters. Not a comprehensive or live record of war.'},
  'Volcanic activity':{state:'Stored catalog + scheduled refresh',note:'NASA EONET volcano reports and original source links. Catalog points/polygons are not plume footprints; dates do not necessarily identify eruption onset.'},
  'Seismic':{state:'Automatic feed',note:'USGS earthquake observations load automatically.'},
