@@ -26,3 +26,5 @@
 .analysis-prompt{display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding:12px 0}.analysis-prompt button{flex-shrink:0}
 
 .station-marker{background:transparent;border:0;color:#a8f0ff;text-shadow:0 1px 3px #000,1px 0 #000,-1px 0 #000;text-align:center;font-size:26px;font-weight:bold;line-height:28px}.station-approximate{color:#c6f5ff}.station-marker:focus{outline:2px solid #fff;border-radius:3px}#stationProviders{display:flex;gap:4px 20px;flex-wrap:wrap}#stationProviders .layer{margin:6px 0}.station-directory-item{display:block;text-align:left;width:100%;margin:8px 0;line-height:1.5;white-space:normal}
+
+.station-marker.station-commercial,.station-label-commercial{color:#ffb45e}.station-marker.station-agency,.station-label-agency{color:#a8f0ff}.station-reference-count{position:absolute;right:-6px;top:-4px;background:#142331;color:#fff;border:1px solid currentColor;border-radius:8px;line-height:14px;min-width:14px;font:10px sans-serif;text-shadow:none;padding:1px}
