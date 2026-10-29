@@ -70,3 +70,5 @@ assert.equal(importUAP(nuforcCSV.replace(',1,,Triangle',',4,Certain,Triangle'),'
 assert.equal(importUAP(nuforcCSV.replace(',1,,Triangle',',Ungraded,,Triangle'),'NUFORC')[0].sourceTier,null);
 assert.throws(()=>importUAP(nuforcCSV.replace('https://nuforc.org/','https://nuforc.org.example.test/'),'NUFORC'));
 console.log('NUFORC licensed-import metadata, ungraded handling, conservative classifications, uncertainty and original-source URL checks passed.');
+
+const {stationCatalog}=await import('./public/stations.mjs');assert.equal(stationCatalog.length,30);assert.equal(new Set(stationCatalog.map(s=>s.id)).size,30);assert.equal(new Set(stationCatalog.map(s=>s.provider)).size,8);assert(stationCatalog.every(s=>Number.isFinite(s.lat)&&Math.abs(s.lat)<=90&&Number.isFinite(s.lon)&&Math.abs(s.lon)<=180&&s.url.startsWith('https://')&&s.locationNote));assert(stationCatalog.every(s=>!validEvent(s)));console.log('Ground-station catalog coordinates, provenance, unique IDs and separation from event records passed.');

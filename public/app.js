@@ -1,3 +1,4 @@
+import {initStations} from './stations.mjs';
 import {pacedTileLayer} from './tiles.mjs';
 import {associationGroups} from './associations.mjs';
 import {pacedFetch} from './request-policy.mjs';
@@ -20,6 +21,7 @@ const now=new Date();$('to').value=now.toISOString().slice(0,10);$('from').value
 $('layers').innerHTML=Object.entries(types).map(([t,c])=>`<label class="layer"><input type="checkbox" checked value="${t}"><span style="color:${c}">●</span>&nbsp; <span class="layertext">${t}<small data-layer-count="${t}">0 / 0 loaded</small></span></label>`).join('');
 let map,markers;if(window.L){map=L.map('map',{worldCopyJump:true}).setView([20,0],2);L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{attribution:'© OpenStreetMap contributors',maxZoom:18}).addTo(map);markers=L.layerGroup().addTo(map)}else $('map').textContent='Map library unavailable. Event ledger and filters remain available.';
 initWeather(map);
+initStations(map);
 let lastMapBounds=map?.getBounds();
 function captureMapBounds(){if(map&&map.getContainer().offsetWidth&&map.getContainer().offsetHeight)lastMapBounds=map.getBounds();return lastMapBounds}
 if(map)map.on('moveend',()=>captureMapBounds());
