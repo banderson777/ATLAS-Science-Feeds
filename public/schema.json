@@ -176,6 +176,77 @@
           "unknown"
         ],
         "description": "Only set yes/no when supported by the source; a terrorism classification does not determine this field."
+      },
+      "timePrecision": {
+        "type": "string",
+        "description": "Source time precision: second, minute, hour, day, month, year or unknown. Day/hour/minute/second precision creates a UTC-bin interval for analysis."
+      },
+      "sourceEventId": {
+        "type": "string"
+      },
+      "originalSource": {
+        "type": "string"
+      },
+      "sourceLineage": {
+        "type": "object",
+        "properties": {
+          "root": {
+            "type": "string"
+          },
+          "independentlyVerified": {
+            "type": "boolean"
+          }
+        }
+      },
+      "observationCoverage": {
+        "type": "object",
+        "properties": {
+          "status": {
+            "enum": [
+              "observed",
+              "unknown",
+              "gap"
+            ]
+          }
+        }
+      },
+      "qualityPass": {
+        "type": "boolean"
+      },
+      "associationEvidence": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "required": [
+            "eventId",
+            "assessment",
+            "authority",
+            "mechanism",
+            "sourceUrl"
+          ],
+          "properties": {
+            "eventId": {
+              "type": "string"
+            },
+            "assessment": {
+              "enum": [
+                "supports",
+                "contradicts"
+              ]
+            },
+            "authority": {
+              "type": "string"
+            },
+            "mechanism": {
+              "type": "string"
+            },
+            "sourceUrl": {
+              "type": "string",
+              "format": "uri",
+              "pattern": "^https?://"
+            }
+          }
+        }
       }
     },
     "allOf": [

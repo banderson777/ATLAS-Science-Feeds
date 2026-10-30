@@ -1,0 +1,23 @@
+import assert from 'node:assert/strict';
+import {analyzeValidated,deduplicate,eventQuality,backgroundScreen,adjustBY,withPrecisionInterval} from './public/validation.mjs';
+const e=(id,time,source=id)=>({id,title:id,source,type:'Other',time,lat:0,lon:0,frame:'earth',status:'Known source',timeRole:'occurrence',timePrecision:'second',coordinateRole:'source',locationUncertaintyKm:1});
+const a=e('a','2026-01-01T01:00:00Z'),b=e('b','2026-01-01T02:00:00Z');
+assert.equal(deduplicate([a,{...a}]).kept.length,1);
+assert.equal(deduplicate([a,{...a,id:'other',title:a.title}]).kept.length,2,'Similar text must not collapse independent observations');
+assert.equal(deduplicate([{...a,sourceEventId:'incident',originalSource:'root'},{...b,sourceEventId:'incident',originalSource:'root'}]).kept.length,1);
+assert.equal(analyzeValidated([{...a,originalSource:'root'},{...b,originalSource:'root'}],100,24).links.length,0);
+assert.equal(analyzeValidated([a,b],100,24,{preciseOnly:true,robustOnly:true}).links.length,1);
+assert.equal(analyzeValidated([a,{...b,locationUncertaintyKm:200}],100,24,{robustOnly:true}).links.length,0);
+assert.equal(analyzeValidated([a,{...b,coordinateRole:'spacecraft'}],100,24).links.length,0);
+assert.equal(analyzeValidated([a,{...b,qualityPass:false}],100,24,{preciseOnly:true}).links.length,0);
+assert.equal(analyzeValidated([a,{...b,timeRole:'publication'}],100,24,{preciseOnly:true}).links.length,0);
+assert.equal(eventQuality({...a,locationUncertaintyKm:undefined}).precise,false);
+assert.equal(Date.parse(withPrecisionInterval({...a,timePrecision:'day'}).intervalEnd)-Date.parse('2026-01-01'),864e5-1);
+assert.equal(backgroundScreen([a,b],{start:Date.parse('2026-01-01'),end:Date.parse('2026-01-20'),distance:100,hours:24}).available,false);
+const rows=Array.from({length:8},(_,i)=>e('r'+i,`2026-01-${String(i+1).padStart(2,'0')}T00:00:00Z`));
+const opts={start:Date.parse('2026-01-01'),end:Date.parse('2026-03-01'),distance:100,hours:24,sameDay:true,trials:199};
+const bg=backgroundScreen(rows,opts);assert.equal(bg.available,true);assert.equal(bg.tests.length,1);assert.equal(bg.tests[0].observed,0);assert.ok(bg.tests[0].q>=bg.tests[0].p);assert.deepEqual(bg,backgroundScreen(rows,opts),'Reproducible null simulations');
+const adjusted=adjustBY([{p:.001},{p:.1},{p:.9}]);assert.ok(adjusted[0].q>=.001&&adjusted[2].q===1);
+console.log('PASS duplicate identity/provenance, precision and failed-QA gating, spacecraft exclusion, uncertainty bounds, interval expansion, deterministic background, zero-count hypotheses and BY correction');
+
+const contradiction={...a,associationEvidence:[{eventId:'b',assessment:'contradicts',authority:'Synthetic methods fixture',mechanism:'Documented independent test causes',sourceUrl:'https://example.org/methods'}]};assert.equal(analyzeValidated([contradiction,b],100,24).links.length,0);assert.equal(analyzeValidated([contradiction,b],100,24,{excludeContradictions:false}).links.length,1);assert.equal(analyzeValidated([a,b],100,24,{requireMechanism:true}).links.length,0);
