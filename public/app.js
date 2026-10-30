@@ -141,7 +141,7 @@ $('missionFilter').onchange=()=>{$('instrumentFilter').value='';$('productFilter
 $('instrumentFilter').onchange=()=>{$('productFilter').value='';render()};$('productFilter').onchange=render;
 function imageryMissionCompatible(key,mission){if(!mission)return true;return key.startsWith('pace')?mission==='PACE':key==='auraSO2'?mission==='Aura':key==='aqua'?mission==='Aqua':['terra','temperature'].includes(key)?mission==='Terra':false}
 function updateImageryChoices(){const mission=$('missionFilter').value;[...$('imagery').options].forEach(o=>o.disabled=!!o.value&&!imageryMissionCompatible(o.value,mission))}
-function openTab(tab){document.querySelector(`nav button[data-tab="${tab}"]`)?.click()}
+function openTab(tab){if(tab==='uap'){openTab('explore');$('uap').open=true;$('uap').scrollIntoView({behavior:'smooth',block:'start'});return}document.querySelector(`nav button[data-tab="${tab}"]`)?.click()}
 $('selectionNotice').onclick=e=>{const b=e.target.closest('[data-open-tab]');if(b)openTab(b.dataset.openTab)};
 $('coverageTable').onclick=e=>{const b=e.target.closest('[data-coverage-type]');if(!b)return;const type=b.dataset.coverageType;const target=type==='UAP report'?'uap':['Ocean / water','Air pollution','Fire / thermal'].includes(type)?'connections':'sources';openTab(target);if(target==='connections'&&['Ocean / water','Air pollution'].includes(type))$('paceInstrument').focus()};
 
@@ -229,5 +229,5 @@ function syncViolenceOptions(){const rows=events.filter(isViolenceEvent);for(con
 
 $('openMapFilters').onclick=()=>{$('eventFilters').open=true;$('eventFilters').scrollIntoView({behavior:'smooth',block:'start'})};
 
-$('uap').addEventListener('toggle',()=>document.querySelector('nav [data-tab="uap"]').setAttribute('aria-expanded',String($('uap').open)));
+
 $('closeUapResearch').onclick=()=>{$('uap').open=false;$('map').scrollIntoView({behavior:'smooth',block:'center'})};
