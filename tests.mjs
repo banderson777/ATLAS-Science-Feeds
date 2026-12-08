@@ -77,6 +77,19 @@ assert.equal(stationCatalog.filter(s=>s.category==='commercial').length,29);asse
 
 assert.deepEqual(stationCatalog.filter(s=>s.category==='academic').map(s=>s.id).sort(),['academic-aalborg','academic-morehead','academic-stuttgart','nasa-asf']);
 
+const {eventSourceLinks}=await import('./public/descriptions.mjs');
+const citationEvent={
+ url:'https://example.org/report.pdf#page=4',
+ sourcePage:4,
+ catalogURL:'https://example.org/catalog',
+ sources:[{id:'Duplicate',url:'https://example.org/catalog'},{url:'javascript:alert(1)'}],
+};
+assert.deepEqual(eventSourceLinks(citationEvent,{title:'Annual report',url:'https://example.org/report.pdf'}),[
+ {url:'https://example.org/report.pdf#page=4',label:'Source record or dataset · PDF page 4'},
+ {url:'https://example.org/report.pdf',label:'Annual report'},
+ {url:'https://example.org/catalog',label:'Source catalog'},
+]);
+assert.deepEqual(eventSourceLinks({url:'file:///private/record.pdf'}),[]);
 const {limitByCategory}=await import('./public/core.mjs');
 const seismic=Array.from({length:4100},(_,id)=>({id,type:'Seismic'}));
 const conflict={id:'archive',type:'Conflict / war'};
