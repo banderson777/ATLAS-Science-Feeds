@@ -14,3 +14,34 @@ export function eventDescription(e,document){const narrative=clean(e.description
  else text=clean(e.notes)||`${e.title}. A ${e.type.toLowerCase()} record from ${e.source}. No additional event narrative is available in the loaded source.`;
  return {label:'Record description',text:brief(text)};
 }
+
+export function safeURL(value) {
+  try {
+    const url = new URL(value);
+    return ['http:', 'https:'].includes(url.protocol) ? url.href : null;
+  } catch {
+    return null;
+  }
+}
+
+export function eventSourceLinks(event, document) {
+  const links = new Map();
+  function add(value, label) {
+    const url = safeURL(value);
+    if (url && !links.has(url)) links.set(url, {url, label});
+  }
+
+  const page = Number(event.sourcePage);
+  const pageLabel = Number.isInteger(page) && page > 0 ? ` · PDF page ${page}` : '';
+  add(event.url, 'Source record or dataset' + pageLabel);
+  add(document?.url, typeof document?.title === 'string' && document.title.trim()
+    ? document.title : 'Source document');
+  add(event.catalogURL, 'Source catalog');
+  add(event.publicationUrl, 'Publisher’s case page');
+  if (Array.isArray(event.sources)) {
+    for (const source of event.sources) {
+      add(source?.url, source?.title || source?.id || 'Referenced report');
+    }
+  }
+  return [...links.values()];
+}
