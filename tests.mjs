@@ -90,3 +90,15 @@ assert.deepEqual(eventSourceLinks(citationEvent,{title:'Annual report',url:'http
  {url:'https://example.org/catalog',label:'Source catalog'},
 ]);
 assert.deepEqual(eventSourceLinks({url:'file:///private/record.pdf'}),[]);
+const {limitByCategory}=await import('./public/core.mjs');
+const seismic=Array.from({length:4100},(_,id)=>({id,type:'Seismic'}));
+const conflict={id:'archive',type:'Conflict / war'};
+const mixed=[...seismic,conflict];
+for(const limit of [500,4000]){
+ const displayed=limitByCategory(mixed,limit);
+ assert.equal(displayed.length,limit);
+ assert.equal(displayed.at(-1),conflict);
+ assert.deepEqual(displayed.slice(0,-1),seismic.slice(0,limit-1));
+}
+assert.deepEqual(limitByCategory([conflict],500),[conflict]);
+assert.equal(limitByCategory(mixed,0).length,0);
