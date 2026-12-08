@@ -76,3 +76,16 @@ const {stationCatalog}=await import('./public/stations.mjs');assert.equal(statio
 assert.equal(stationCatalog.filter(s=>s.category==='commercial').length,29);assert.equal(stationCatalog.filter(s=>s.precision==='published').length,17);assert.equal(stationCatalog.filter(s=>s.provider==='Amazon / AWS').length,10);assert(stationCatalog.filter(s=>s.provider==='Amazon / AWS').every(s=>s.precision!=='published'));assert(!stationCatalog.some(s=>/Seoul|Pretoria/.test(s.name)));assert(stationCatalog.filter(s=>s.provider==='SpaceX / Starlink').every(s=>s.statusNote.includes('does not establish current')));console.log('Commercial provider classification, AWS region/reference distinction, FCC status caveats and withheld inconsistent/retired sites passed.');
 
 assert.deepEqual(stationCatalog.filter(s=>s.category==='academic').map(s=>s.id).sort(),['academic-aalborg','academic-morehead','academic-stuttgart','nasa-asf']);
+
+const {limitByCategory}=await import('./public/core.mjs');
+const seismic=Array.from({length:4100},(_,id)=>({id,type:'Seismic'}));
+const conflict={id:'archive',type:'Conflict / war'};
+const mixed=[...seismic,conflict];
+for(const limit of [500,4000]){
+ const displayed=limitByCategory(mixed,limit);
+ assert.equal(displayed.length,limit);
+ assert.equal(displayed.at(-1),conflict);
+ assert.deepEqual(displayed.slice(0,-1),seismic.slice(0,limit-1));
+}
+assert.deepEqual(limitByCategory([conflict],500),[conflict]);
+assert.equal(limitByCategory(mixed,0).length,0);
