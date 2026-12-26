@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: Apache-2.0
+import { softwareLicense } from './license.mjs';
 import { isViolenceEvent, violenceProfile } from './violence.mjs';
 import { correlate } from './core.mjs';
 import { associationGroups } from './associations.mjs';
@@ -286,7 +288,7 @@ export function initReports({
     };
   }
   function footer() {
-    return `<section class="source"><h3>Interpretation and methods</h3><p>These are transparent screening rules, not verified threat, outage, statistical-significance or common-cause findings. Reporting coverage, repeated observations and source definitions affect trends. Infrastructure inventory is current-reference context and does not establish operation on historical dates. No station RF telemetry, link margin, antenna pointing, power/backhaul telemetry or confirmed outage feed is connected.</p><p><a href="${reportMethods.space.url}" target="_blank" rel="noopener">NOAA communications guidance ↗</a> · <a href="${reportMethods.weather.url}" target="_blank" rel="noopener">ITU Earth–space propagation methods ↗</a></p></section>`;
+    return `<section class="source"><h3>Interpretation and methods</h3><p>These are transparent screening rules, not verified threat, outage, statistical-significance or common-cause findings. Reporting coverage, repeated observations and source definitions affect trends. Infrastructure inventory is current-reference context and does not establish operation on historical dates. No station RF telemetry, link margin, antenna pointing, power/backhaul telemetry or confirmed outage feed is connected.</p><p><a href="${reportMethods.space.url}" target="_blank" rel="noopener">NOAA communications guidance ↗</a> · <a href="${reportMethods.weather.url}" target="_blank" rel="noopener">ITU Earth–space propagation methods ↗</a></p><p>EARTH ATLAS software · <a href="${softwareLicense.url}" rel="license" target="_blank">Apache License 2.0</a>. Data and third-party material retain their own terms.</p></section>`;
   }
   async function generate() {
     if (busy) return;
@@ -494,6 +496,7 @@ export function initReports({
       activeFocus =
         kind === 'awareness' ? result.exposure.findings : kind === 'exposure' ? result.findings : focusRows;
       last = {
+        softwareLicense,
         title: titles[kind],
         kind,
         generatedAt,

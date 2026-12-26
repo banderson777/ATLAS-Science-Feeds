@@ -1,5 +1,7 @@
 # Hosted ingestion
 
+EARTH ATLAS software and documentation are licensed under the [Apache License, Version 2.0](LICENSE). Source data and third-party components retain their own terms.
+
 ATLAS uses a private Worker, D1 source-health/run-history tables, and R2 science snapshot/history files. The original dashboard is served at `/observatory.html`; `/` redirects there. Source assets live in `public/`; `dist/` is generated. The Site audience must remain owner-private for shared ingestion writers to rely on platform authorization. An Origin check rejects browser writes from other origins.
 
 Supported collector: `POST /api/observatory/refresh`. It retrieves a rolling 30-day USGS M≥2.5 earthquake window (5,000 cap), EONET (500-event cap), DONKI FLR/GST through NASA CCMC's direct public web service, CNEOS fireballs, and the current NOAA Kp window. Failed sources preserve their previous snapshot and last-success time. Each run records status and errors. A database lease prevents overlapping collections. Success snapshots and per-source successful-run archives persist without deployment. No automatic unknown-origin classification is performed.

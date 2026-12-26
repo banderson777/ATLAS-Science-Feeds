@@ -1,8 +1,19 @@
-# Persistent backend upgrade
+> [!IMPORTANT]
+> Note that this project has been wholly created by AI. AI can make mistakes, come to incorrect conclusions, have hallucinations, be poisoned with bad data, etc., and its results need human validation and verification. This platform is an experiment, and available for entertainment purposes only, and in no way claims to be accurate in its findings, uses, tests, evaluations, or in any other respect. Additionally, it may not be secure, and so should not be used to hold proprietary data. It may, perhaps, serve as a somewhat useful way to explore ideas, can be freely forked to create more useful platforms, etc. under the Apache 2.0 license.
+
+# EARTH ATLAS Event Observatory
+
+## License
+
+EARTH ATLAS original source code and documentation are available under the [Apache License, Version 2.0](LICENSE) (SPDX `Apache-2.0`). You may use, fork, modify, and redistribute the project under its terms. When redistributing it, include a copy of the license, retain applicable attribution notices, and mark modified files. The software is provided on an “AS IS” basis, without warranties or conditions of any kind, as described in the license.
+
+Third-party software, maps, observations, and imported datasets retain their respective licenses and usage terms. See the [Sites Vite plugin notice](scripts/vite/sites-vite-plugin.LICENSE), the [shadcn notice](vendor/shadcn-tailwind-4.13.0.LICENSE.md), and the provider links in the observatory for attribution and reuse terms.
+
+## Persistent backend upgrade
 
 ATLAS now runs as a private Worker with D1 source-health/run history and R2 snapshots. The dashboard source lives in `public/`; `dist/` is generated. See `INGESTION.md` for current build, storage, refresh, and service-access operations. Earlier static-preview commands below describe the historical build and are superseded by that guide.
 
-# ATLAS Event Observatory
+## Static preview
 
 A buildless, private-deployable science event explorer. Serve `dist/` with any static HTTP server (for example `python3 -m http.server 8080 --directory dist`). External Leaflet, OpenStreetMap basemap and font services require network access. No generated or demonstration observations are included.
 

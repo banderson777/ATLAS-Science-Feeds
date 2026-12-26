@@ -1,3 +1,5 @@
+# SPDX-License-Identifier: Apache-2.0
+# https://www.apache.org/licenses/LICENSE-2.0
 """PACE Earthdata download and mapped Level-3 point extraction.
 Install optional runtime: python3 -m pip install -r requirements-pace.txt
 Download: python3 pace.py download pace-request.json --output pace-data
